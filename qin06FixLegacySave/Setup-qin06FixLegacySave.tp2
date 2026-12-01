@@ -1,0 +1,30 @@
+BACKUP ~qin06FixLegacySave/backup~
+AUTHOR ~564583636@qq.com~
+VERSION ~1.0~
+
+BEGIN ~Legacy Save Underflow Fix~
+
+COPY_EXISTING_REGEXP ~^.+\.cre$~ ~override~
+  READ_BYTE 0x54 save_death
+  READ_BYTE 0x55 save_wand
+  READ_BYTE 0x56 save_poly
+  READ_BYTE 0x57 save_breath
+  READ_BYTE 0x58 save_spell
+
+  PATCH_IF (save_death < 5) BEGIN
+    WRITE_BYTE 0x54 5
+  END
+  PATCH_IF (save_wand < 5) BEGIN
+    WRITE_BYTE 0x55 5
+  END
+  PATCH_IF (save_poly < 5) BEGIN
+    WRITE_BYTE 0x56 5
+  END
+  PATCH_IF (save_breath < 5) BEGIN
+    WRITE_BYTE 0x57 5
+  END
+  PATCH_IF (save_spell < 5) BEGIN
+    WRITE_BYTE 0x58 5
+  END
+
+BUT_ONLY_IF_IT_CHANGES
